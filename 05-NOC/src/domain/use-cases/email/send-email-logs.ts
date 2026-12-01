@@ -22,7 +22,7 @@ export class SendEmailLogs implements SendLogEmailUseCase {
       });
       this.logRepository.saveLog(log);
 
-      return true;
+      return sent;
     } catch (error) {
       const log = new LogEntity({
         level: LogSeveritiyLevel.high,
