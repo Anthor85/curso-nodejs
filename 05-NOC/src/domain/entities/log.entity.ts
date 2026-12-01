@@ -30,7 +30,12 @@ export class LogEntity {
     const { message, level, createdAt, origin } = JSON.parse(json);
     // if (!message) throw new Error('Message is required');
 
-    return new LogEntity({ level, message, origin, createdAt });
+    return new LogEntity({
+      level,
+      message,
+      origin,
+      createdAt: new Date(createdAt),
+    });
   };
 
   static fromObject = (object: { [key: string]: any }): LogEntity => {
