@@ -6,3 +6,17 @@
 /**/outputs
 /**/mock
 /**/dist
+/**/logs
+/**/.env
+/**/.env.test
+/**/mongo
+/**/postgres
+/**/mongo-test
+/**/postgres-test
+
+# **: skills/config de agentes IA (prisma init) y docs, no necesarios en producción
+/**/.agents
+/**/.claude
+/**/.cursor
+/**/.devin
+/**/prisma-8.md
