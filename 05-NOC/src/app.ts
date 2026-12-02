@@ -5,7 +5,7 @@ import { envs } from "./config/env.plugin";
 import { LogSeveritiyLevel } from "./domain/entities/log.entity";
 import { db } from "./prisma/db";
 
-(async () => {
+(() => {
   main();
 })();
 
