@@ -1,27 +1,35 @@
-import express from "express";
+import express, { Router } from "express";
 import path from "path";
 
 interface Options {
   PORT: number;
   PUBLIC_PATH: string;
+  routes: Router;
 }
 
 export class Server {
   private app = express();
   private readonly port: number;
   private readonly publicPath: string;
+  private readonly routes: Router;
 
   constructor(options: Options) {
     this.port = options.PORT;
     this.publicPath = options.PUBLIC_PATH;
+    this.routes = options.routes;
   }
 
   async start() {
     //Middlewares
+    this.app.use(express.json());
 
     //Public Folder
     this.app.use(express.static(this.publicPath));
 
+    //Routes
+    this.app.use("/", this.routes);
+
+    // SPA
     this.app.get("/{*splat}", (req, res) => {
       const indexPath = path.join(
         __dirname,
@@ -30,7 +38,6 @@ export class Server {
         "index.html",
       );
       res.sendFile(indexPath);
-      // res.sendFile("public/index.html", { root: process.cwd() });
     });
 
     this.app.listen(this.port, () => {
