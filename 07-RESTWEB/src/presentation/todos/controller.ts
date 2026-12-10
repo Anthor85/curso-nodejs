@@ -1,87 +1,84 @@
+import { Request, Response } from "express";
 import {
   CreateTodo,
+  CustomError,
   DeleteTodo,
   GetTodo,
   GetTodos,
   TodoRepository,
   UpdateTodo,
 } from "../../domain";
-import { UpdateTodoDto } from "../../domain/dtos";
-import { CreateTodoDto } from "../../domain/dtos/todos/create-todo.dto";
+import { CreateTodoDto, UpdateTodoDto } from "../../domain/dtos";
 
 export class TodosController {
   constructor(private readonly todoRepository: TodoRepository) {}
 
-  private resError = (error: String, res: any) => {
-    res.status(400).json({ error });
+  private handleError = (res: Response, error: unknown) => {
+    if (error instanceof CustomError) {
+      res.status(error.statusCode).json({ error: error.message });
+      return;
+    }
+    console.error(error);
+    res.status(500).json({ error: "Internal server error - check logs" });
   };
 
-  public getTodos = (req: any, res: any) => {
+  public getTodos = (_req: Request, res: Response) => {
     new GetTodos(this.todoRepository)
       .execute()
       .then((todos) => res.json(todos))
-      .catch((error) => this.resError(error, res));
+      .catch((error) => this.handleError(res, error));
   };
 
-  private selectTodoById = async (id: number) => {
-    const todo = await this.todoRepository.getById(id);
-    return todo;
-  };
-
-  public getTodoById = async (req: any, res: any) => {
-    const { id } = req.params;
-    if (isNaN(parseInt(id))) {
-      return res.status(400).json({ message: "Invalid ID" });
+  public getTodoById = (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      res.status(400).json({ error: "Invalid ID" });
+      return;
     }
 
     new GetTodo(this.todoRepository)
       .execute(id)
-      .then((todos) => res.json(todos))
-      .catch((error) => this.resError(error, res));
+      .then((todo) => res.json(todo))
+      .catch((error) => this.handleError(res, error));
   };
 
-  public createTodo = async (req: any, res: any) => {
-    const [error, createTodoDto] = CreateTodoDto.create(req.body);
+  public createTodo = (req: Request, res: Response) => {
+    const [error, createTodoDto] = CreateTodoDto.create(req.body ?? {});
     if (error) {
-      return res.status(400).json({ message: error });
-    }
-    if (!createTodoDto) {
-      return res.status(400).json({ message: "Invalid todo data" });
+      res.status(400).json({ error });
+      return;
     }
 
     new CreateTodo(this.todoRepository)
-      .execute(createTodoDto)
-      .then((todos) => res.json(todos))
-      .catch((error) => this.resError(error, res));
+      .execute(createTodoDto!)
+      .then((todo) => res.status(201).json(todo))
+      .catch((error) => this.handleError(res, error));
   };
 
-  public updateTodo = async (req: any, res: any) => {
-    const id = +req.params.id;
+  public updateTodo = (req: Request, res: Response) => {
+    const id = Number(req.params.id);
     const [error, updateTodoDto] = UpdateTodoDto.update({ ...req.body, id });
     if (error) {
-      return res.status(400).json({ message: error });
+      res.status(400).json({ error });
+      return;
     }
-    if (!updateTodoDto) {
-      return res.status(400).json({ message: "Invalid todo data" });
-    }
-    const todo = await this.selectTodoById(id);
-    if (!todo) {
-      return res.status(404).json({ message: "Todo not found" });
-    }
+
     new UpdateTodo(this.todoRepository)
-      .execute(updateTodoDto)
-      .then((todos) => res.json(todos))
-      .catch((error) => this.resError(error, res));
+      .execute(updateTodoDto!)
+      .then((todo) => res.json(todo))
+      .catch((error) => this.handleError(res, error));
   };
 
-  public deleteTodo = async (req: any, res: any) => {
-    const id = +req.params.id;
+  public deleteTodo = (req: Request, res: Response) => {
+    const id = Number(req.params.id);
     if (isNaN(id)) {
-      return res.status(400).json({ message: "Invalid ID" });
+      res.status(400).json({ error: "Invalid ID" });
+      return;
     }
+
     new DeleteTodo(this.todoRepository)
       .execute(id)
-      .then((todos) => res.json(todos))
-      .catch((error) => this.resError(error, res));
+      .then((todo) => res.json(todo))
+      .catch((error) => this.handleError(res, error));
   };
 }

@@ -1,8 +1,8 @@
 export class UpdateTodoDto {
   private constructor(
     public readonly id: number,
-    public readonly title: string,
-    public readonly completed: boolean,
+    public readonly title?: string,
+    public readonly completed?: boolean,
   ) {}
 
   get values() {
@@ -30,6 +30,6 @@ export class UpdateTodoDto {
     if (completed !== undefined && typeof completed !== "boolean") {
       return ["Completed must be a boolean", undefined];
     }
-    return [undefined, new UpdateTodoDto(Number(id), title as string, !!completed)];
+    return [undefined, new UpdateTodoDto(Number(id), title as string | undefined, completed as boolean | undefined)];
   }
 }

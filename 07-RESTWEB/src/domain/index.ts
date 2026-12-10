@@ -1,5 +1,6 @@
 export * from "./dtos";
 export * from "./entities/todo.entity";
+export * from "./errors/custom.error";
 export * from "./repositories/todo.repository";
 export * from "./datsources/todo.datasource";
 export * from "./use-cases/todo/create-todo";
