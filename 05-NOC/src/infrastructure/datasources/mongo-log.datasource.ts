@@ -1,4 +1,4 @@
-import { LogModel } from "../../data/mongo";
+import { LogModel } from "../../data/mongo-database";
 import { LogDatasource } from "../../domain/datasources/log.datasource";
 import { LogEntity, LogSeveritiyLevel } from "../../domain/entities/log.entity";
 
@@ -8,13 +8,11 @@ export class MongoLogDatasource implements LogDatasource {
     console.log("Mongo Log created:", newLog.id);
   }
 
-
-
   async getLogs(severityLevel: LogSeveritiyLevel): Promise<LogEntity[]> {
     const logs = await LogModel.find({
       level: severityLevel,
     });
     console.log("Logs recovered", logs);
-    return logs.map(log => LogEntity.fromObject(log));
+    return logs.map((log) => LogEntity.fromObject(log));
   }
 }

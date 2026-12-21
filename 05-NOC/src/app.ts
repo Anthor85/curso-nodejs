@@ -1,5 +1,5 @@
 // import "dotenv/config";
-import { LogModel, MongoDatabase } from "./data/mongo";
+import { LogModel, MongoDatabase } from "./data/mongo-database";
 import { Server } from "./presentation/server";
 import { envs } from "./config/env.plugin";
 import { LogSeveritiyLevel } from "./domain/entities/log.entity";
