@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { envs } from "./envs";
 
 export const jwtAdapter = {
   generateToken: (
@@ -15,8 +16,11 @@ export const jwtAdapter = {
   },
 
   validateToken: (token: string) => {
-    throw new Error('Not implemented');
-    const payload = "";
-    return payload;
+    return new Promise((resolve) => {
+      jwt.verify(token, envs.JWT_SEED, (err, decoded) => {
+        if (err) return resolve(null);
+        resolve(decoded);
+      });
+    });
   },
 };
