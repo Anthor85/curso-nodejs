@@ -2,8 +2,12 @@ import { bcryptAdapter } from "../../config/bcrypt.adapter";
 import { envs } from "../../config/envs";
 import { jwtAdapter } from "../../config/jwt.adapter";
 import { UserModel } from "../../data";
-import { CustomError, RegisterUserDTO, UserEntity } from "../../domain";
-import { LoginUserDTO } from "../../domain/dtos/auth/login-user.dto";
+import {
+  CustomError,
+  LoginUserDTO,
+  RegisterUserDTO,
+  UserEntity,
+} from "../../domain";
 import { EmailService } from "./email.service";
 
 export class AuthService {

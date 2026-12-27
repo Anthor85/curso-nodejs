@@ -1,5 +1,6 @@
 import { CustomError } from "../errors/custom.error";
 
+//Modelo usado por nosotros, si cambia el de bbdd sólo hay que mapearlo
 export class UserEntity {
   constructor(
     public id: string,
