@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
-import { CustomError, RegisterUserDTO } from "../../domain";
+import { CustomError, LoginUserDTO, RegisterUserDTO } from "../../domain";
 import { AuthService } from "../services/auth.service";
-import { LoginUserDTO } from "../../domain/dtos/auth/login-user.dto";
 
 export class AuthController {
   constructor(public readonly authService: AuthService) {}

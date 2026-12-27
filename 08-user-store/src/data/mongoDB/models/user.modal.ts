@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+//Modelo base de datos
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
