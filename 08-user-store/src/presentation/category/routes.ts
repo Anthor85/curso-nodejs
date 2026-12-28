@@ -1,6 +1,5 @@
 import { Router } from "express";
 import { CategoryController } from "./controller";
-import { envs } from "../../config/envs";
 import { AuthMiddleware } from "../middlewares/auth.middleware";
 import { CategoryService } from "../services";
 

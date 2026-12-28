@@ -18,4 +18,8 @@ export class MongoDatabase {
       throw new Error("Mongo connection error");
     }
   }
+
+  static async disconnect() {
+    await mongoose.disconnect();
+  }
 }

@@ -17,4 +17,13 @@ const categorySchema = new mongoose.Schema({
   },
 });
 
+categorySchema.set("toJSON", {
+  virtuals: true,
+  versionKey: false,
+  transform: function (doc, ret, options) {
+    delete (ret as { _id?: unknown })._id;
+    delete (ret as { user?: unknown }).user;
+  },
+});
+
 export const CategoryModel = mongoose.model("Category", categorySchema);
