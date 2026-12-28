@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
-import { CustomError, PaginationDto } from "../../domain";
-import { CreateCategoryDto } from "../../domain/dtos/category/create-category.dto";
+import { CreateCategoryDto, CustomError, PaginationDto } from "../../domain";
 import { CategoryService } from "../services";
 
 export class CategoryController {

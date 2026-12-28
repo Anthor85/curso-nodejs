@@ -1,6 +1,10 @@
 import { CategoryModel } from "../../data";
-import { CustomError, PaginationDto, UserEntity } from "../../domain";
-import { CreateCategoryDto } from "../../domain/dtos/category/create-category.dto";
+import {
+  CreateCategoryDto,
+  CustomError,
+  PaginationDto,
+  UserEntity,
+} from "../../domain";
 
 export class CategoryService {
   constructor() {}
