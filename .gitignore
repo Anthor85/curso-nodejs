@@ -14,6 +14,7 @@
 /**/postgres
 /**/mongo-test
 /**/postgres-test
+/**/uploads
 
 # **: skills/config de agentes IA (prisma init) y docs, no necesarios en producción
 /**/.agents
